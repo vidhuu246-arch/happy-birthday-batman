@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Secret Mission | Happy Birthday</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Oswald:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Ambient FX layer: fog, rain, particles, lightning flash -->
+<div class="fx-layer">
+  <div class="stars"></div>
+  <div class="rain" id="rain"></div>
+  <div class="fog"></div>
+  <div class="lightning-flash" id="lightningFlash"></div>
+</div>
+
+<!-- Floating music toggle, appears after entry -->
+
+  <button class="music-toggle" id="musicToggle" aria-label="Toggle music">
+  <span id="musicIcon">🔇</span>
+</button>
+<!-- ============================================================
+     EDIT HERE: replace src below with your own music file path,
+     e.g. "audio/our-song.mp3". Leave as-is if you have no music.
+     ============================================================ -->
+<audio id="bgMusic" loop preload="none">
+  <source src="jumpingbunny-generique-batman-1990x27s-296162.mp3" type="audio/mpeg">
+</audio>
+<!--
+  ============================================================
+  EDIT HERE: add three short sound-effect files into your
+  /audio folder with these exact names:
+    audio/balloon-rise.mp3   → plays as balloons float up
+    audio/cake-reveal.mp3    → plays when the cake appears
+    audio/candle-blow.mp3    → plays when the flame is tapped/blown out
+  If a file is missing, the site just stays silent for that
+  effect — nothing breaks.
+  ============================================================
+-->
+<audio id="sfxBalloon" preload="none">
+  <source src="audio/balloon-rise.mp3" type="audio/mpeg">
+</audio>
+<audio id="sfxCake" preload="none">
+  <source src="audio/cake-reveal.mp3" type="audio/mpeg">
+</audio>
+<audio id="sfxBlow" preload="none">
+  <source src="audio/candle-blow.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ================= INTRO: BATMAN ORIGIN STORY ================= -->
+<!-- Six cinematic scenes inside one screen. They auto-advance on a
+     timer, except the final scene, which waits for the visitor to
+     tap "CONTINUE THE MISSION". This whole section is new; nothing
+     below it (your original site) was touched. -->
+<section class="screen active" id="screen-origin">
+  <div class="skyline skyline--back"></div>
+  <div class="origin-stage" id="originStage">
+
+    <!-- SCENE 1 -->
+    <div class="origin-scene active" data-scene="1">
+      <p class="origin-line line1">Every legend has an origin&hellip;</p>
+      <p class="origin-line line2">And every city has a hero.</p>
+    </div>
+
+    <!-- SCENE 2 -->
+    <div class="origin-scene" data-scene="2">
+      <p class="origin-kicker origin-line line1">GOTHAM CITY</p>
+      <p class="origin-line line2">Born into a world of chaos&hellip;</p>
+      <p class="origin-line line3">One boy would grow up to become something more.</p>
+    </div>
+
+    <!-- SCENE 3 -->
+    <div class="origin-scene" data-scene="3">
+      <p class="origin-line line1">Years passed&hellip;</p>
+      <p class="origin-line line2">The city needed a symbol.</p>
+      <div class="origin-bats" aria-hidden="true">
+        <span class="flying-bat fb1">🦇</span>
+        <span class="flying-bat fb2">🦇</span>
+        <span class="flying-bat fb3">🦇</span>
+        <span class="flying-bat fb4">🦇</span>
+        <span class="flying-bat fb5">🦇</span>
+      </div>
+      <p class="origin-line line3">Fear would become his weapon.</p>
+    </div>
+
+    <!-- SCENE 4 -->
+    <div class="origin-scene origin-scene--signal" data-scene="4">
+      <div class="bat-signal-wrap origin-signal-wrap">
+        <div class="bat-signal-beam"></div>
+        <div class="bat-signal-glow"></div>
+        <div class="bat-symbol" aria-hidden="true">
+          <svg viewBox="0 0 200 100" class="bat-svg">
+            <path d="M100 20 C 90 5, 70 0, 55 15 C 50 5, 35 5, 30 15 C 15 10, 0 25, 5 40 C -5 45, 0 60, 15 60 C 10 70, 20 82, 32 78 C 30 90, 45 98, 55 88 C 65 100, 80 95, 82 82 C 95 90, 108 82, 105 70 C 118 75, 128 62, 120 52 C 132 50, 135 35, 122 28 C 128 15, 115 2, 100 12 C 100 12, 100 15, 100 20 Z" />
+          </svg>
+        </div>
+      </div>
+      <h2 class="origin-title origin-line line1">THE BATMAN WAS BORN. 🦇</h2>
+    </div>
+
+    <!-- SCENE 5: THE TWIST -->
+    <div class="origin-scene" data-scene="5">
+      <p class="origin-line line1">But wait&hellip;</p>
+      <p class="origin-line line2">That's not the Batman I'm talking about.</p>
+      <!--
+        ============================================================
+        EDIT HERE: replace [Because on 24th August...] with his birth date,
+        e.g. "March 14th".
+        ============================================================
+      -->
+      <p class="origin-line line3">Because on <span class="origin-highlight">Because on 24 th August...</span>&hellip;</p>
+      <p class="origin-line line4">A different legend was born&hellip;</p>
+    </div>
+
+    <!-- SCENE 6: FINAL REVEAL -->
+    <div class="origin-scene" data-scene="6">
+      <h2 class="origin-title origin-title--small origin-line line1">THE REAL HERO HAS ARRIVED.</h2>
+      <!--
+        ============================================================
+        EDIT HERE: add the baby photo as images/baby.jpg
+        (same /images folder as your other photos).
+        ============================================================
+      -->
+      <div class="baby-photo-frame origin-line line2">
+        <img src="images/bm.jpeg" alt="Baby photo of [BOYFRIEND NAME]">
+      </div>
+      <!--
+        ============================================================
+        EDIT HERE: replace [SAKTHI] with his name.
+        ============================================================
+      -->
+      <h3 class="baby-name origin-line line3">SAKTHI</h3>
+      <p class="origin-line line4">Born to protect Gotham&hellip;</p>
+      <p class="origin-line line5">&hellip;and cause absolute chaos everywhere else. 💀🦇</p>
+      <button class="btn btn--primary origin-line line6" id="continueMissionBtn">CONTINUE THE MISSION &rarr;</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= PAGE 1: SECRET ACCESS SCREEN ================= -->
+<section class="screen" id="screen-access">
+  <div class="skyline skyline--back"></div>
+  <div class="bat-signal-wrap">
+    <div class="bat-signal-beam"></div>
+    <div class="bat-signal-glow"></div>
+    <div class="bat-symbol" aria-hidden="true">
+      <svg viewBox="0 0 200 100" class="bat-svg">
+        <path d="M100 20 C 90 5, 70 0, 55 15 C 50 5, 35 5, 30 15 C 15 10, 0 25, 5 40 C -5 45, 0 60, 15 60 C 10 70, 20 82, 32 78 C 30 90, 45 98, 55 88 C 65 100, 80 95, 82 82 C 95 90, 108 82, 105 70 C 118 75, 128 62, 120 52 C 132 50, 135 35, 122 28 C 128 15, 115 2, 100 12 C 100 12, 100 15, 100 20 Z" />
+      </svg>
+    </div>
+  </div>
+  <div class="access-content">
+    <p class="eyebrow">CLASSIFIED &mdash; GOTHAM CITY DEPARTMENT</p>
+    <h1 class="access-title">A secret mission<br>awaits you<span class="dot">...</span></h1>
+    <button class="btn btn--primary" id="enterBtn">
+      <span class="bat-icon">🦇</span> Enter the Batcave
+    </button>
+    <p class="access-hint">Tap to decrypt transmission</p>
+  </div>
+</section>
+
+<!-- ================= NEW SLIDE: BIRTHDAY CAKE COUNTDOWN ================= -->
+<section class="screen" id="screen-cake">
+  <div class="balloon-layer" id="balloonLayer"></div>
+  <div class="cake-stage">
+    <div class="countdown" id="cakeCountdown">3</div>
+    <div class="cake-wrap hidden" id="cakeWrap">
+      <div class="cake">
+        <div class="candle">
+          <div class="flame" id="candleFlame" role="button" aria-label="Blow out the candle"></div>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-layer"></div>
+      </div>
+      <p class="cake-instruction">Make a wish &hellip; BLOW!( Tap candle chellam, it won’t bite 💀) 💨</p>
+    </div>
+  </div>
+</section>
+
+</parameter>
+
+
+
+
+<!-- ================= PAGE 2: BIRTHDAY HERO ================= -->
+<section class="screen" id="screen-hero">
+  <div class="skyline skyline--hero"></div>
+  <div class="bat-signal-wrap bat-signal-wrap--drift">
+    <div class="bat-signal-beam beam--slow"></div>
+    <div class="bat-signal-glow"></div>
+  </div>
+  <div class="hero-content">
+    <p class="eyebrow eyebrow--gold">GOTHAM CITY &bull; TONIGHT</p>
+    <!--
+      ============================================================
+      EDIT HERE: replace [NAME] with your boyfriend's name.
+      ============================================================
+    -->
+    <h1 class="hero-title glow-text">
+      HAPPY BIRTHDAY,<br><span class="name-fill"> My Baby boiiii 😘</span> 🦇
+    </h1>
+    <p class="hero-subtitle">Tonight, Gotham celebrates its greatest hero&hellip;</p>
+    <button class="btn btn--primary" id="beginMissionBtn">Begin Your Mission</button>
+  </div>
+  <div class="scroll-cue">scroll</div>
+</section>
+
+<!-- ================= PAGE 3: MEMORIES GALLERY ================= -->
+<section class="screen screen--scrollable" id="screen-memories">
+  <div class="section-header">
+    <p class="eyebrow eyebrow--gold">CASE FILE &bull; EVIDENCE LOCKER</p>
+    <h2 class="section-title">Pics of Batman </h2>
+    <p class="section-subtitle">Moments from our Gotham story 🖤</p>
+  </div>
+
+  <!--
+    ============================================================
+    EDIT HERE: add or replace photos below. Each <figure> is one
+    Polaroid card. Change the image "src" to your own file inside
+    the /images folder (e.g. images/photo1.jpg), and edit the
+    <figcaption> text underneath.
+    ============================================================
+  -->
+  <div class="gallery" id="gallery">
+    <figure class="polaroid" data-tilt="-4">
+      <div class="polaroid-photo">
+        <img src="images/fav.jpeg" alt="Memory one" loading="lazy">
+      </div>
+      <figcaption>My Fav pic 😁 &hearts;</figcaption>
+    </figure>
+
+    <figure class="polaroid" data-tilt="3">
+      <div class="polaroid-photo">
+        <img src="images/bic.jpeg" alt="Big Bicep Guy 😛 " loading="lazy">
+      </div>
+      <figcaption>My favorite person</figcaption>
+    </figure>
+
+    <figure class="polaroid" data-tilt="-2">
+      <div class="polaroid-photo">
+        <img src="images/ehh.jpeg" alt="Memory three" loading="lazy">
+      </div>
+      <figcaption>Uss 🐒 &#9670;</figcaption>
+    </figure>
+
+    <figure class="polaroid" data-tilt="5">
+      <div class="polaroid-photo">
+        <img src="images/hot.jpeg" alt="Memory four" loading="lazy">
+      </div>
+      <figcaption>This one is HOTT🌚 </figcaption>
+    </figure>
+
+    <figure class="polaroid" data-tilt="-3">
+      <div class="polaroid-photo">
+        <img src="images/ice.jpeg" alt="Memory five" loading="lazy">
+      </div>
+      <figcaption>One more fav of minee</figcaption>
+    </figure>
+
+    <figure class="polaroid" data-tilt="2">
+      <div class="polaroid-photo">
+        <img src="images/han.jpeg" alt="Memory six" loading="lazy">
+      </div>
+      <figcaption>Handsomee guy 💋😘</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Lightbox for enlarged photos -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+  <img src="" alt="" id="lightboxImg">
+  <p class="lightbox-caption" id="lightboxCaption"></p>
+</div>
+
+<!-- ================= PAGE 4: MISSION FILES / MESSAGE CARDS ================= -->
+<section class="screen screen--scrollable" id="screen-missions">
+  <div class="section-header">
+    <p class="eyebrow eyebrow--gold">TOP SECRET &bull; WAYNE ENTERPRISES ARCHIVE</p>
+    <h2 class="section-title">Mission Files</h2>
+    <p class="section-subtitle">Four classified dossiers. Tap each seal to break it open.</p>
+  </div>
+
+  <!--
+    ============================================================
+    EDIT HERE: change the text inside each ".file-message" div
+    to write your own birthday message for that mission.
+    ============================================================
+  -->
+  <div class="dossier-grid" id="dossierGrid">
+
+    <article class="dossier">
+      <div class="dossier-inner">
+        <div class="dossier-face dossier-front">
+          <span class="dossier-stamp">CLASSIFIED</span>
+          <h3>MISSION 01</h3>
+          <p>Why You Are Special</p>
+          <span class="dossier-tap">tap to unseal</span>
+        </div>
+        <div class="dossier-face dossier-back">
+          <h4>MISSION 01 &mdash; WHY YOU ARE SPECIAL</h4>
+          <p class="file-message">Write here why he is special to you. This is your own private message &mdash; make it personal.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="dossier">
+      <div class="dossier-inner">
+        <div class="dossier-face dossier-front">
+          <span class="dossier-stamp">CLASSIFIED</span>
+          <h3>MISSION 02</h3>
+          <p>My Favorite Things About You</p>
+          <span class="dossier-tap">tap to unseal</span>
+        </div>
+        <div class="dossier-face dossier-back">
+          <h4>MISSION 02 &mdash; MY FAVORITE THINGS ABOUT YOU</h4>
+          <p class="file-message">List or describe your favorite things about him here.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="dossier">
+      <div class="dossier-inner">
+        <div class="dossier-face dossier-front">
+          <span class="dossier-stamp">CLASSIFIED</span>
+          <h3>MISSION 03</h3>
+          <p>Our Memories</p>
+          <span class="dossier-tap">tap to unseal</span>
+        </div>
+        <div class="dossier-face dossier-back">
+          <h4>MISSION 03 &mdash; OUR MEMORIES</h4>
+          <p class="file-message">Recall a favorite shared memory here.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="dossier">
+      <div class="dossier-inner">
+        <div class="dossier-face dossier-front">
+          <span class="dossier-stamp">CLASSIFIED</span>
+          <h3>MISSION 04</h3>
+          <p>My Wish For You</p>
+          <span class="dossier-tap">tap to unseal</span>
+        </div>
+        <div class="dossier-face dossier-back">
+          <h4>MISSION 04 &mdash; MY WISH FOR YOU</h4>
+          <p class="file-message">Write your wish for his year ahead here.</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= PAGE 5: FINAL SURPRISE ================= -->
+<section class="screen screen--scrollable" id="screen-surprise">
+  <div class="confetti-layer" id="confettiLayer"></div>
+  <div class="surprise-wrap" id="surpriseWrap">
+    <p class="eyebrow eyebrow--gold">FINAL TRANSMISSION</p>
+    <h2 class="section-title">One final surprise is waiting&hellip;</h2>
+
+    <button class="mystery-box" id="mysteryBox" aria-label="Open final surprise">
+      <span class="mystery-glow"></span>
+      <span class="mystery-bat">🦇</span>
+    </button>
+
+    <!--
+      ============================================================
+      EDIT HERE: change the text inside "#finalLetter" to your
+      own final birthday letter.
+      ============================================================
+    -->
+    <div class="final-letter hidden" id="finalLetter">
+      <p>Happy Birthday to my favorite person &hearts;</p>
+      <p>You are more than just my boyfriend &mdash; you are my best friend, my safe place, and one of the best parts of my life. I hope this year brings you everything you dream of. No matter how many adventures come our way, I'm happy that you're part of mine. &#9670;&#127770;</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL SECTION ================= -->
+<section class="screen screen--scrollable" id="screen-final">
+  <div class="skyline skyline--final"></div>
+  <div class="final-content">
+    <!-- EDIT HERE: replace with your favorite photo of the two of you -->
+    <div class="final-photo-frame">
+      <img src="images/favorite-photo.jpg" alt="Our favorite photo">
+      <span class="final-heart">&#9829;</span>
+    </div>
+    <h2 class="final-title glow-text">Happy Birthday, My Hero 🦇&hearts;</h2>
+    <button class="btn btn--outline" id="replayBtn">Replay Our Story</button>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
